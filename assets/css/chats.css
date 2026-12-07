@@ -83,6 +83,7 @@ main {
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
+			/* line-clamp: 1; */
 			opacity: 70%;
 			font-size: smaller;
 			width: 100%;
