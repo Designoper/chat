@@ -114,7 +114,7 @@ export default class Mensaje extends Contacto {
 		for (const [key, value] of this.urlSearchParams.entries()) {
 			const hiddenInput = `<input type="hidden" name="${key}" value="${value}">`;
 			this.dom.form.forEach(form => {
-				form.insertAdjacentHTML('afterbegin', this.sanitize(hiddenInput));
+				form.insertAdjacentHTML('afterbegin', hiddenInput);
 			});
 		}
 	}
@@ -147,7 +147,7 @@ export default class Mensaje extends Contacto {
 		}
 
 		const mensajes = this.mensajesTemplate(response.json);
-		this.dom.output.innerHTML = this.sanitize(mensajes);
+		this.dom.output.innerHTML = mensajes;
 		this.flags.marcador = false;
 
 		if (this.flags.scroll) {
@@ -167,7 +167,7 @@ export default class Mensaje extends Contacto {
 			const mensaje = JSON.parse(event.data);
 			const content = this.mensajesTemplate([mensaje]);
 
-			this.dom.output.insertAdjacentHTML("beforeend", this.sanitize(content));
+			this.dom.output.insertAdjacentHTML("beforeend", content);
 			this.ringtone.play();
 
 			this.urlSearchparamsObj.ulid_mensaje = mensaje.ulid_mensaje;
@@ -424,7 +424,7 @@ export default class Mensaje extends Contacto {
 						</form>
 					`;
 
-				this.dom.header.insertAdjacentHTML('beforeend', this.sanitize(formInvitar));
+				this.dom.header.insertAdjacentHTML('beforeend', formInvitar);
 
 				this.streamContactosInvitables(this.ulid_value);
 

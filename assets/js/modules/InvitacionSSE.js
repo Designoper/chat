@@ -17,12 +17,12 @@ export default class Invitacion extends Grupo {
 
 			onRestData: (data) => {
 				const html = this.invitacionesTemplate(data);
-				this.invitacionesMenu.innerHTML = this.sanitize(html);
+				this.invitacionesMenu.innerHTML = html;
 			},
 
 			onSseData: (data) => {
 				const html = this.invitacionesTemplate(data);
-				this.invitacionesMenu.innerHTML = this.sanitize(html);
+				this.invitacionesMenu.innerHTML = html;
 			},
 
 			getLastIdFromRest: (data) => data.length ? data[data.length - 1].id : null,
@@ -44,12 +44,12 @@ export default class Invitacion extends Grupo {
 
 			onRestData: (data) => {
 				const html = this.contactosInvitablesTemplate(data);
-				document.getElementById('ulid_contacto').innerHTML = this.sanitize(html);
+				document.getElementById('ulid_contacto').innerHTML = html;
 			},
 
 			onSseData: (data) => {
 				const html = this.contactosInvitablesTemplate(data);
-				document.getElementById('ulid_contacto').innerHTML = this.sanitize(html);
+				document.getElementById('ulid_contacto').innerHTML = html;
 			},
 
 			getLastIdFromRest: (data) => data.length ? data[data.length - 1].id : null,

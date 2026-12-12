@@ -115,7 +115,7 @@ export default class Invitacion extends Grupo {
 			const data = JSON.parse(event.data);
 			const content = this.invitacionesTemplate(data);
 
-			this.invitacionesMenu.innerHTML = this.sanitize(content);
+			this.invitacionesMenu.innerHTML = content;
 		});
 	}
 
@@ -148,7 +148,7 @@ export default class Invitacion extends Grupo {
 
 			const content = this.contactosInvitablesTemplate(data);
 			const select = document.getElementById('ulid_contacto');
-			select.innerHTML = this.sanitize(content);
+			select.innerHTML = content;
 		});
 	}
 }

@@ -101,7 +101,7 @@ export default class Contacto extends Invitacion {
 			const data = JSON.parse(event.data);
 			const content = this.contactosTemplate(data);
 
-			this.contactosMenu.innerHTML = this.sanitize(content);
+			this.contactosMenu.innerHTML = content;
 		});
 	}
 }
